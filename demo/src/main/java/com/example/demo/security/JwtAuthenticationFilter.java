@@ -10,7 +10,7 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
-import com.exeptions.InvalidToken;
+import com.exceptions.InvalidToken;
 
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;

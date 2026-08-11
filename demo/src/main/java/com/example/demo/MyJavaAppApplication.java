@@ -12,7 +12,8 @@ public class MyJavaAppApplication {
 
 }
 
-//TODO: terminar el tema de SecurityConfig {CORS}
-//TODO: Poner el url del front en el corsConfig
-//TODO: Ver como hacer para ponerle un manager al usuario cuando se crea
-// Credenciales del admin default estan hardcodeadas
+//TODO: Localhost url hardcodeado en CorsConfig.java
+
+//TODO: Sacarle manager para generalizar esta wea
+
+//TODO: Credenciales del admin default estan hardcodeadas

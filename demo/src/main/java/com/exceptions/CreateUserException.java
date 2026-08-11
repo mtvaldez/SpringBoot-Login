@@ -1,4 +1,4 @@
-package com.exeptions;
+package com.exceptions;
 
 
 public class CreateUserException extends Exception {

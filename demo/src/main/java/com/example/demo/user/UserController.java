@@ -13,8 +13,8 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.example.demo.DTO.LoginRequest;
 import com.example.demo.security.JwtService;
-import com.exeptions.CreateUserException;
-import com.exeptions.LoginException;
+import com.exceptions.CreateUserException;
+import com.exceptions.LoginException;
 
 @RestController
 @RequestMapping("/users")
@@ -27,44 +27,29 @@ public class UserController {
     JwtService jwtServ;
 
     @PostMapping("/login")
-    public ResponseEntity<Map<String, String>> login(@RequestBody LoginRequest loginRequest){
-        try {
-            String email = loginRequest.getEmail();
-            String pswd = loginRequest.getPassword();
-            if (uServ.login(email, pswd)){
-                Map<String, String> tok = new HashMap<>();
-                tok.put("token", jwtServ.generateToken(email,  uServ.getUserRole(email)));
-                return ResponseEntity.ok(tok);  
-            }else{
-                throw new LoginException("login error");
-            }
-        } catch (LoginException e) {
-            Map<String, String> body = new HashMap<>();
-            body.put("error", e.getMessage());
-            return ResponseEntity.status(401).body(body);
-        }
+    public ResponseEntity<Map<String, String>> login(@RequestBody LoginRequest loginRequest) throws LoginException{
+
+        String email = loginRequest.getEmail();
+        String pswd = loginRequest.getPassword();
+        uServ.login(email, pswd);
+        Map<String, String> tok = new HashMap<>();
+        tok.put("token", jwtServ.generateToken(email,  uServ.getUserRole(email)));
+        return ResponseEntity.ok(tok);
+
     }
 
     @PostMapping("/add-user")
-    public ResponseEntity<?> addUser(){
-        try {
-            return ResponseEntity.ok(uServ.addUser("name", "mail@mamaguebo.com","pswd")); 
-        } catch (CreateUserException e) {
-            Map<String, String> body = new HashMap<>();
-            body.put("error", e.getMessage());
-            return ResponseEntity.status(400).body(body);
-        }
+    public ResponseEntity<?> addUser() throws CreateUserException{
+
+        return ResponseEntity.ok(uServ.addUser("name", "mail@mamaguebo.com","pswd")); 
+
     }
 
     @PostMapping("/add-manager")
-    public ResponseEntity<?> addManager(){
-        try {
-            return ResponseEntity.ok(uServ.addUser("name", "mail@pinochet.com","pswd")); 
-        } catch (CreateUserException e) {
-            Map<String, String> body = new HashMap<>();
-            body.put("error", e.getMessage());
-            return ResponseEntity.status(400).body(body);
-        }
+    public ResponseEntity<?> addManager() throws CreateUserException{
+        
+        return ResponseEntity.ok(uServ.addUser("name", "mail@pinochet.com","pswd")); 
+        
     }
 
     @GetMapping("/get-user")

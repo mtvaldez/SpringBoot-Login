@@ -1,4 +1,4 @@
-package com.exeptions;
+package com.exceptions;
 
 public class LoginException extends Exception{
 

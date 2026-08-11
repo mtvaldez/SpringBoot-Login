@@ -4,8 +4,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import com.exeptions.CreateUserException;
-import com.exeptions.LoginException;
+import com.exceptions.CreateUserException;
+import com.exceptions.LoginException;
 
 import jakarta.annotation.PostConstruct;
 
@@ -50,13 +50,12 @@ public class UserService {
         return uRepo.findByEmail(email).getRole();
     }
 
-    public Boolean login(String email, String pswd) throws LoginException {
+    public void login(String email, String pswd) throws LoginException {
         User usr = uRepo.findByEmail(email);
         if ( usr == null ){
             throw new LoginException("User does not exist");
         }else if ( !pswdEncoder.matches(pswd , usr.getPassword()) ){
             throw new LoginException("Wrong password");
         }
-        return true;
     }
 }

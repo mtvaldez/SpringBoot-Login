@@ -9,7 +9,7 @@ import javax.crypto.SecretKey;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
-import com.exeptions.InvalidToken;
+import com.exceptions.InvalidToken;
 
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jws;
